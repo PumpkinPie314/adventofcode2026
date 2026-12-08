@@ -6,3 +6,4 @@ edition = "2024"
 [dependencies]
 grid = "1.0.1"
 itertools = "0.15.0"
+nalgebra = "0.35.0"
