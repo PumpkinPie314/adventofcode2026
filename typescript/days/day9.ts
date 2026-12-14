@@ -4,15 +4,31 @@ const timer = setTimeout(() => {
   process.exit(1);
 }, 2_000);
 timer.unref()
+
 const lines = INPUT.trim().split('\n');
 const height = lines.length;
 const width = lines[0]!.length;
 const grid = [...lines.join("")];
 
+let union_find: number[] = []
+for (let i = 0; i < grid.length; i++) {
+    union_find.push(i);
+}
+function find(pos: number) {
+    if (union_find[pos]! == pos) {
+        return pos;
+    } else {
+        return find(union_find[pos]!)
+    }
+}
+function union(pos1: number, pos2: number) {
+    union_find[pos2] = find(pos1);
+}
+
+
 const tiles = "#.|-F7LJ";
 const deltas = [[], [], [-width, width], [-1, 1], [width, 1], [width, -1], [-width, 1], [-width, -1]]
 const costs = [0, 0, 2, 3, 5, 7, 11, 13];
-
 
 const goes_left = "-7J"
 const goes_right = "-FL"
@@ -25,17 +41,20 @@ const blocks_down = "-LJ#"
 const blocks_up = "-F7#"
 // part 1
 let changed_flag = true
-while (changed_flag) {
-    changed_flag = false;
-    for (let pos = 0; pos < grid.length; pos++) {
-        if (grid[pos] !== '.') continue;
-        let options_pool = get_options_pool(pos);
-        if (options_pool.length == 1) {
-            grid[pos] = options_pool[0]!;
-            changed_flag = true;
+function place_determined_tiles() {
+    while (changed_flag) {
+        changed_flag = false;
+        for (let pos = 0; pos < grid.length; pos++) {
+            if (grid[pos] !== '.') continue;
+            let options_pool = get_options_pool(pos);
+            if (options_pool.length == 1) {
+                grid[pos] = options_pool[0]!;
+                changed_flag = true;
+            }
         }
     }
 }
+place_determined_tiles();
 let part1 = time_to_print(grid);
 console.log(part1);
 // part 2
