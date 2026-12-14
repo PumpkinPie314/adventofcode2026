@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 // const INPUT:&str = "obbvb";
 const INPUT: &str = include_str!("input/day2");
 

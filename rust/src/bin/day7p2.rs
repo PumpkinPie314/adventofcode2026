@@ -1,6 +1,6 @@
 use nalgebra::DMatrix;
 
-const INPUT: &str = include_str!("input/day7");
+const INPUT: &str = include_str!("tests/day7");
 
 #[derive(Debug, Clone, Copy)]
 enum Instruction {
@@ -48,7 +48,7 @@ fn main() {
     let b = DMatrix::from_iterator(num_instructions, 2, 
     b_x.into_iter().chain(b_y.into_iter()));
     dbg!("starting svd, this may take awhile...");
-    let svd: DMatrix<_> = a.clone().svd(true, true).solve(&b, 1e-12).unwrap();
+    let svd: DMatrix<_> = a.clone().lu().solve(&b).unwrap();
     dbg!("finished!");
     let find = |x:&str, mut things: &mut Vec<String>| {
         let i = get_things_index(x.to_string(), &mut things);

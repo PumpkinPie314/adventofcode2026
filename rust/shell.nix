@@ -5,6 +5,8 @@ pkgs.mkShell {
     # Rust
     rustc
     cargo
+    rustfmt
+    clippy
     rust-analyzer
     rustPlatform.rustLibSrc
 

@@ -15,7 +15,6 @@ console.log(total_instructions_sum);// part one
 console.log(instructions_needed_for(barcodes.join(''))); // part two
 
 function instructions_needed_for(barcode: string): number {
-    // backtracking!
     let instructions_guess = ['?'];
     for (let i = 0; i < barcode.length; i++) {
         if (barcode[i] == '?') continue;

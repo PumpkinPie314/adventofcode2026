@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, HashSet};
 
 const INPUT: &str = include_str!("input/day6");
 fn main() {
@@ -19,6 +19,7 @@ fn main() {
         dbg!(light);
         panic!("light is not in board!")
     }).collect();
+    // change of basis
     let scale_x: f64 = (airfeild_space_of_123[0].0 - airfeild_space_of_123[1].0) / 
                         (board_space_of_123goal[0].0 - board_space_of_123goal[1].0);
     let scale_y: f64 = (airfeild_space_of_123[0].1 - airfeild_space_of_123[1].1) / 
@@ -32,10 +33,11 @@ fn main() {
             scale_y * y + translation_y
         )).collect::<Vec<(f64, f64)>>();
     let part2 = transformed_board_to_airfeild[3];
-    dbg!(transformed_board_to_airfeild);
+    dbg!(part2);
     println!("the board start with a random rotation/orientation,
             at this point there is a 50% chance that the third point lands in 
-            the right place. I can't be botherd writing reflection code");
+            the right place. I can't be botherd writing reflection code.
+            so if the above isn't an integer, then run it again");
     
 }
 fn solve_lights(input: &str) -> Vec<Vec<i32>> {
@@ -87,11 +89,11 @@ fn solve_lights(input: &str) -> Vec<Vec<i32>> {
     };
     return board;
 }
-fn print_board(board: &[Vec<i32>]) {
-    for row in board {
-        for value in row {
-            print!("{:3} ", value);
-        }
-        println!();
-    }
-}
+// fn print_board(board: &[Vec<i32>]) {
+//     for row in board {
+//         for value in row {
+//             print!("{:3} ", value);
+//         }
+//         println!();
+//     }
+// }
